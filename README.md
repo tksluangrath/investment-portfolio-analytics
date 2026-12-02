@@ -2,7 +2,7 @@
 
 This project tracks how a sample stock portfolio has performed over time. Python scripts download daily prices and build the data. A Tableau dashboard shows the results.
 
-The holdings are made up for demo purposes. The prices are real.
+The holdings are made up for demo purposes. The prices come from Yahoo Finance.
 
 ## What it does
 
@@ -42,7 +42,9 @@ python scripts/portfolio_holdings.py
 python scripts/portfolio_prices.py
 ```
 
-The CSV files in `data/` are already included, so you can skip this and open the dashboard.
+The CSV files in `data/` are already included, so you can skip this step.
+
+The dashboard does not read `data/` directly. The `.twbx` file has its own saved copy of the data, so it opens without running anything. To show new data in Tableau, point its `portfolio_prices` data source at `data/portfolio_prices.csv` and refresh.
 
 ## Data files
 
