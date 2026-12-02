@@ -38,5 +38,5 @@ portfolio = pd.DataFrame({
     "Sector": [sectors[t] for t in tickers],
 })
 
-portfolio.to_csv("portfolio_holdings.csv", index=False)
-print("Saved: portfolio_holdings.csv")
+portfolio.to_csv("data/portfolio_holdings.csv", index=False)
+print("Saved: data/portfolio_holdings.csv")

@@ -1,228 +1,80 @@
-# 📊 Investment Portfolio Analytics & Optimization Platform
+# Investment Portfolio Analytics
 
-## Overview
-The **Investment Portfolio Analytics & Optimization Platform** is a multi-phase analytics project that evolves from portfolio performance tracking into advanced risk analysis and portfolio optimization.
+This project tracks how a sample stock portfolio has performed over time. Python scripts download daily prices and build the data. A Tableau dashboard shows the results.
 
-The project integrates:
-- **Python** for data ingestion, transformation, and quantitative modeling  
-- **Tableau** for interactive dashboards and financial storytelling  
+The holdings are made up for demo purposes. The prices are real.
 
-Each phase builds progressively, demonstrating growing depth in **financial analytics, data visualization, and applied quantitative methods**.
+## What it does
 
----
+- Downloads daily adjusted closing prices for 10 stocks (AAPL, MSFT, NVDA, GOOGL, META, AMZN, TSLA, JPM, JNJ, XOM) from Yahoo Finance, starting in 2010.
+- Creates a sample portfolio with random share counts and cost basis. A fixed random seed makes it the same every run.
+- Joins holdings with prices and works out market value, cost, unrealized gain or loss, and cumulative return for each stock on each day.
+- Saves daily returns for risk charts.
 
-## Project Objectives
-- Analyze portfolio valuation and performance over time  
-- Assess portfolio risk using industry-standard financial metrics  
-- Optimize portfolio allocation based on risk–return tradeoffs  
-- Communicate insights clearly through interactive dashboards  
+## Project layout
 
----
+```
+scripts/
+  stock_prices.py        Downloads prices, saves prices and daily returns
+  portfolio_holdings.py  Creates the sample holdings
+  portfolio_prices.py    Joins holdings with prices and adds metrics
+data/                    CSV files made by the scripts
+Portfolio Dashboard.twbx Tableau workbook
+```
 
-## Data Sources
-- **Yahoo Finance** (via `yfinance`)
-  - Historical adjusted price data for equities
-- **Simulated Portfolio Holdings**
-  - Randomized holdings used for demonstration and reproducibility
+## Setup
 
----
+You need Python 3 and these packages:
 
-## 🔹 Phase 1 — Portfolio Tracking & Performance (Tableau Beginner)
+```bash
+pip install pandas numpy yfinance
+```
 
-### 🎯 Goal
-Answer the foundational investment question:
+To open the dashboard, you need Tableau Desktop or Tableau Reader.
 
-> **“How is my portfolio performing?”**
+## How to run
 
----
+Run the scripts from the repo root, in this order:
 
-### 📊 Data
-Simulated or real portfolio holdings with the following fields:
+```bash
+python scripts/stock_prices.py
+python scripts/portfolio_holdings.py
+python scripts/portfolio_prices.py
+```
 
-- Asset / Ticker  
-- Shares  
-- Cost Basis  
-- Purchase Date  
-- Current Price  
-- Market Value  
-- Sector / Asset Class  
+The CSV files in `data/` are already included, so you can skip this and open the dashboard.
 
----
+## Data files
 
-### 📈 Tableau Dashboard Components
-- Portfolio allocation (sector or asset breakdown)  
-- Total portfolio value (KPI)  
-- Unrealized gain / loss (KPI + bar chart)  
-- Time-series portfolio value  
-- Top and bottom performing assets  
+| File | What it has |
+|------|-------------|
+| `portfolio_holdings.csv` | Ticker, Shares, Cost_Basis, Sector |
+| `prices_long.csv` | Date, Ticker, Adj_Close |
+| `returns_long.csv` | Same as prices, plus Daily_Return |
+| `portfolio_prices.csv` | Prices joined with holdings, plus Market_Value, Cost_Value, Unrealized_PnL, Unrealized_PnL_Pct, Cumulative_Return |
 
----
+## Dashboard
 
-### 🛠 Skills Developed
-- Calculated fields (returns, % change)  
-- Filters and dashboard actions  
-- Financial KPIs  
-- Dashboard layout and visual storytelling  
+The Tableau dashboard shows:
 
----
+- Total portfolio value, total unrealized gain or loss, and ROI as of the latest date
+- Portfolio value over time
+- Biggest gains and losses by stock
+- Allocation by sector
 
-### 💡 Outcome
-A clean Tableau Public dashboard that demonstrates:
-> **Strong understanding of investment fundamentals and financial communication**
+## Notes
 
----
+- Past values apply today's holdings to past prices.
+- Dividends, fees, and rebalancing are not included.
 
-## 🔹 Phase 2 — Risk & Return Analysis (Tableau Intermediate)
+## Plans
 
-### 🎯 Goal
-Move beyond performance into risk awareness:
+These are not built yet:
 
-> **“How risky is my portfolio?”**
+- Risk views: volatility, rolling returns, drawdowns, risk vs return
+- Portfolio optimization in Python (minimum variance, max Sharpe ratio, efficient frontier)
+- A Tableau view to explore the optimized portfolios
 
----
+## License
 
-### 📊 New Metrics
-Computed using Tableau table calculations or Python preprocessing:
-
-- Daily returns  
-- Volatility (standard deviation of returns)  
-- Cumulative returns  
-- Drawdowns  
-- Sharpe ratio (optional)  
-
----
-
-### 📈 New Dashboard Views
-- Risk vs return scatter plot  
-- Volatility by asset  
-- Rolling return charts  
-- Drawdown visualization  
-
----
-
-### 🛠 Skills Developed
-- Table calculations  
-- Parameters (rolling windows)  
-- Scatter plots with reference lines  
-- Financial risk concepts  
-
----
-
-### 💡 Outcome
-The dashboard evolves from reporting into **decision-support analytics**.
-
----
-
-## 🔹 Phase 3 — Portfolio Optimization (Python Backend → Tableau Advanced)
-
-### 🎯 Goal
-Answer the next logical question:
-
-> **“Given my risk preferences, how should I allocate my portfolio?”**
-
----
-
-### 📊 Python Modeling Layer
-Implemented in Python to:
-
-- Compute asset returns  
-- Estimate covariance matrix  
-- Generate efficient frontier  
-- Identify optimal portfolios:
-  - Minimum variance  
-  - Maximum Sharpe ratio  
-
----
-
-### 🧠 Libraries Used
-- `pandas`  
-- `numpy`  
-- `scipy`  
-
----
-
-### 📤 Outputs
-Exported for Tableau consumption:
-
-- Portfolio weights  
-- Expected returns  
-- Expected volatility  
-- Efficient frontier points  
-
-Formats:
-- CSV / Parquet  
-
----
-
-## 🔹 Phase 4 — Optimization Visualizer (Tableau Advanced)
-
-### 🎯 Goal
-Enable interactive exploration of optimal portfolios.
-
----
-
-### 📈 Tableau Dashboard Components
-- Efficient frontier scatter plot  
-- Risk tolerance slider (parameter-driven)  
-- Selected portfolio highlight  
-- Asset weight breakdown  
-- Comparison vs current portfolio  
-
----
-
-### 🛠 Skills Developed
-- Python → Tableau integration  
-- Parameter-driven dashboards  
-- Advanced dashboard storytelling  
-- Translating quantitative models into intuitive visuals  
-
----
-
-### 💡 Outcome
-A high-end analytics platform that blends:
-- Finance  
-- Optimization  
-- Visualization  
-- User experience  
-
-This level of work is **exceptionally strong** for junior to early–mid data roles.
-
----
-
-## 🔄 How the Phases Reinforce Each Other
-
-| Phase | Builds On | Skill Growth |
-|------|----------|-------------|
-| Phase 1 | Basic Tableau | Visualization + finance fundamentals |
-| Phase 2 | Phase 1 | Risk & analytical thinking |
-| Phase 3 | Phase 2 | Quantitative modeling |
-| Phase 4 | Phase 3 | BI + advanced analytics |
-
-Each phase reduces friction for the next and shows **deliberate skill progression**.
-
----
-
-## 🧩 Resume / GitHub Presentation
-
-### Project Title
-**Interactive Investment Portfolio Analysis & Optimization**
-
-### Resume Bullet Points
-- Built Tableau dashboards to track portfolio performance, sector allocation, and returns  
-- Implemented risk metrics including volatility and drawdowns for portfolio assessment  
-- Developed Python-based portfolio optimization using efficient frontier methods  
-- Integrated Python outputs into Tableau for interactive risk–return exploration  
-
----
-
-## Tools & Technologies
-- **Python**: pandas, numpy, scipy, yfinance  
-- **Tableau**: Interactive dashboards and financial visualization  
-- **GitHub**: Version control and documentation  
-
----
-
-## Author
-**Terrance Luangrath**  
-MS in Data Science (in progress)  
-Focus: Financial Analytics, Data Visualization, Quantitative Modeling
+MIT. See `LICENSE`.
