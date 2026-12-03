@@ -3,39 +3,25 @@ import pandas as pd
 
 np.random.seed(2026)
 
-tickers = ["AAPL", "MSFT", "NVDA", "GOOGL", "META", "AMZN", "TSLA", "JPM", "JNJ", "XOM"]
-
-cost_basis_ranges = {
-    "AAPL": (100, 180),
-    "MSFT": (180, 350),
-    "NVDA": (150, 500),
-    "GOOGL": (1000, 1600),
-    "META": (150, 350),
-    "AMZN": (2000, 3500),
-    "TSLA": (400, 900),
-    "JPM": (120, 200),
-    "JNJ": (130, 190),
-    "XOM": (60, 120),
-}
-
-sectors = {
-    "AAPL": "Technology",
-    "MSFT": "Technology",
-    "NVDA": "Technology",
-    "GOOGL": "Communication Services",
-    "META": "Communication Services",
-    "AMZN": "Consumer Discretionary",
-    "TSLA": "Consumer Discretionary",
-    "JPM": "Financials",
-    "JNJ": "Healthcare",
-    "XOM": "Energy",
+# ticker: (cost basis low, cost basis high, sector)
+holdings = {
+    "AAPL": (100, 180, "Technology"),
+    "MSFT": (180, 350, "Technology"),
+    "NVDA": (150, 500, "Technology"),
+    "GOOGL": (1000, 1600, "Communication Services"),
+    "META": (150, 350, "Communication Services"),
+    "AMZN": (2000, 3500, "Consumer Discretionary"),
+    "TSLA": (400, 900, "Consumer Discretionary"),
+    "JPM": (120, 200, "Financials"),
+    "JNJ": (130, 190, "Healthcare"),
+    "XOM": (60, 120, "Energy"),
 }
 
 portfolio = pd.DataFrame({
-    "Ticker": tickers,
-    "Shares": np.random.randint(5, 30, size=len(tickers)),
-    "Cost_Basis": [np.random.randint(*cost_basis_ranges[t]) for t in tickers],
-    "Sector": [sectors[t] for t in tickers],
+    "Ticker": list(holdings),
+    "Shares": np.random.randint(5, 30, size=len(holdings)),
+    "Cost_Basis": [np.random.randint(lo, hi) for lo, hi, _ in holdings.values()],
+    "Sector": [sector for _, _, sector in holdings.values()],
 })
 
 portfolio.to_csv("data/portfolio_holdings.csv", index=False)
